@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091321"><title>霜翎 02 · 雪花编辑器</title>
+<style>
+:root{color-scheme:dark;--bg:#091321;--box:#101f31;--btn:#192c42;--line:#284058;--fg:#edf5ff;--sub:#a2b6cc;--ice:#97e5eb;--peach:#ffd092;--rose:#ff93a5}*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);margin:0;padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom));font:14px/1.5 system-ui,'Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:9px 12px}button,select,input{font:inherit;color:inherit;min-width:0}button,select,input[type=number]{background:var(--btn);border:1px solid var(--line);min-height:42px;border-radius:11px;padding:5px 10px}button,select{cursor:pointer;touch-action:manipulation;white-space:nowrap}button:active{filter:brightness(1.45)}button:disabled{opacity:.36;cursor:default}button[aria-pressed=true]{background:#16414b;color:var(--ice);border-color:#307382}.primary{background:var(--ice);border-color:var(--ice);color:#0b2532;font-weight:700}.warn{color:var(--rose)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--peach)}.row,header{display:flex;gap:6px;align-items:center;justify-content:space-between}.equal>*{flex:1}.grow{flex:1;min-width:0}header{margin-bottom:8px}header strong{font:600 21px serif;letter-spacing:2px}header span{font-size:11px;color:var(--ice);margin-left:3px;letter-spacing:1px}h2{font-size:18px;margin:0}small,.note,p{font-size:12px;color:var(--sub)}p{margin:6px 0}.layout{display:grid;gap:9px}.surface{border:1px solid #20374d;border-radius:17px;background:var(--box);overflow:hidden}.view{position:relative;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 42%,#122841,#091422 76%)}.viewtop{padding:7px 10px 0;display:flex;justify-content:space-between;align-items:center;gap:5px}.viewtop b{font-weight:550;color:var(--ice)}#notice{color:var(--sub);font-size:12px;text-align:right}#notice.bad{color:var(--peach)}#board{width:100%;height:clamp(230px,39vh,480px);height:clamp(230px,39svh,480px);display:block;touch-action:none;user-select:none;flex:auto;min-width:0}.views{padding:3px 7px 7px;display:grid;grid-template-columns:42px 42px 1fr 1fr 1fr;gap:5px}.views button{background-color:#132339;font-size:13px;padding:3px}.views .big{font-size:20px}.tools{display:flex;flex-direction:column;gap:8px}.edit{padding:10px;display:grid;gap:8px}.pill{color:var(--ice);font-size:12px}.counter{display:flex;align-items:center;gap:5px}.counter button,.nav{width:42px;padding:0;font-size:19px}.counter b{min-width:34px;text-align:center;font-size:16px}#mode{flex:1}#index{flex:1;width:90px}#deg{text-align:center;font-size:17px;color:var(--peach);font-weight:600;width:83px;padding:2px}input[type=range]{display:block;width:100%;height:34px;accent-color:var(--ice);margin:0;touch-action:pan-y}.angles button{flex:1;padding:2px}#step{max-width:85px;padding:3px}.rule{border-top:1px solid #263a50;padding-top:8px}.tight button{padding:4px 7px}.dirs{display:flex;align-items:center;gap:5px}.dirs label{font-size:13px;color:var(--sub);flex:1}.meta{font-size:12px;color:var(--sub);padding:0 2px;display:flex;justify-content:space-between;gap:4px}.meta span:last-child{text-align:right}#toast{position:fixed;z-index:8;bottom:calc(env(safe-area-inset-bottom) + 18px);padding:10px 17px;left:50%;transform:translateX(-50%);background:#d0edf1;color:#0b2638;font-weight:600;width:max-content;max-width:90vw;pointer-events:none;border-radius:15px;box-shadow:0 5px 25px #0006}dialog{width:min(520px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;background:#0e1b2b;border:1px solid #34506d;color:var(--fg);padding:15px;border-radius:20px}dialog::backdrop{background:#020813be}dialog .close{min-width:42px;padding:4px;font-size:19px}#gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.card{display:block;background:#0a1524;text-align:left;padding:7px 9px 10px;white-space:normal}.card canvas{display:block;width:100%;height:clamp(85px,15vh,142px);pointer-events:none}.card small{display:block}.card b{font-size:15px}.card:hover{border-color:var(--ice)}.stack{display:grid;gap:9px;margin-top:10px}textarea{border:1px solid var(--line);border-radius:9px;padding:8px;display:block;width:100%;font:12px/1.6 monospace;color:#bdebf4;background:#091321;resize:vertical}details{margin-top:8px;padding:9px 3px}summary{color:#a9bfd5;cursor:pointer}details p,dialog p{font-size:13px;line-height:1.7}#color{max-width:55%}#bpm{width:98px;text-align:center}#draftStatus{font-size:11px}.foot{display:flex;gap:6px;flex-wrap:wrap}.foot button{flex:1}label{cursor:pointer}#dial{display:grid;gap:6px}#dial .row{flex-wrap:wrap}#dial button{min-height:40px;padding:4px 7px;flex:1}.x{color:var(--peach)}
+@media(min-width:780px){main{padding:20px}.layout{grid-template-columns:minmax(0,1fr) 335px}.view{min-height:530px}#board{height:460px}.tools{gap:12px}.edit{gap:12px;padding:14px}.card canvas{height:130px}}
+@media(max-width:360px){main{padding:6px}button,select{padding:4px 7px}.edit{padding:8px}.row,header{gap:4px}header span{display:none}.views{gap:3px}.angles button{font-size:13px}.views button{font-size:12px}.meta{font-size:11px}}
+.layout,.surface,.tools,.edit,.view,.card{min-width:0}#board{min-height:0}#petals{white-space:nowrap}.card canvas{max-width:100%}#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}textarea[hidden]{display:none}
+</style></head>
+<body><main>
+<header><div class="grow"><strong>霜翎</strong><span>02</span></div><button id="new">换底图</button><button id="undo">撤销</button><button id="redo">重做</button><button class="primary" id="out">导出</button></header>
+<div class="layout"><div class="surface view"><div class="viewtop"><b id="count"></b><span id="notice" role="status"></span></div>
+<canvas id="board" aria-label="点选轨道，单指拖动画布，双指缩放"></canvas>
+<div class="views"><button class="big" id="zout" aria-label="缩小">−</button><button class="big" id="zin" aria-label="放大">＋</button><button id="fit">居中</button><button id="solo">单瓣</button><button id="clean">净览</button></div></div>
+<div class="tools"><div class="surface edit">
+<div class="row"><div class="counter"><button id="less" aria-label="减少花瓣">−</button><b id="petals"></b><button id="more" aria-label="增加花瓣">＋</button></div><button id="mode"></button></div>
+<div class="row rule"><button class="nav" id="prev" aria-label="上一段">‹</button><select id="index" aria-label="选择第一瓣内的轨道段"></select><button class="nav" id="next" aria-label="下一段">›</button></div>
+<div class="row equal tight"><button id="before">前插</button><button id="after">后插</button><button id="del" class="warn">删除</button></div>
+<div class="meta"><span id="impact"></span><span id="sync"></span></div>
+<div class="dirs rule"><label for="deg">第一瓣方向角</label><input type="number" min="-360" max="360" step="any" id="deg" aria-label="方向角度数"><span>°</span><select id="step" aria-label="微调步长"><option value="0.5">0.5°</option><option value="1" selected>1°</option><option value="7.5">7.5°</option><option value="15">15°</option><option value="22.5">22.5°</option><option value="45">45°</option></select></div>
+<input type="range" id="bar" min="-180" max="180" step="0.5" aria-label="拖动调方向">
+<div class="row angles"><button id="minus">−1°</button><button id="plus">＋1°</button><button id="straight">拉直</button><button id="restore">还原</button></div>
+</div>
+<div class="row tight"><select id="color" class="grow" aria-label="轨道配色"><option value="ice">冰蓝 · 琥珀</option><option value="jade">松绿 · 月白</option><option value="lilac">暮紫 · 霞粉</option><option value="plain">单色 · 银白</option></select><button id="drafts">草稿</button><button id="help">用法</button></div>
+<div class="meta"><span id="draftStatus"></span><span id="angleHint"></span></div></div></div>
+<details><summary>第一瓣 angleData · 点击展开</summary><p>从接缝出发，按行进顺序排列。之后每瓣的方向角减去 360° ÷ 瓣数。显示的是方向，不是球的旋转角。</p><textarea id="data" rows="3" readonly></textarea></details>
+</main>
+<dialog id="templates"><div class="row"><h2>从一个轮廓开始</h2><button class="close" data-close aria-label="关闭">×</button></div><p>先选底图，再点图上的任意一段修改。切换底图也可以撤销。</p><div id="gallery"></div><div class="row equal"><button id="continue">返回画布</button><button id="loadHere">导入草稿</button></div></dialog>
+<dialog id="mirror"><div class="row"><h2>选择镜像的基准</h2><button class="close" data-close aria-label="取消">×</button></div><p>选择保留第一瓣的前半或后半，另一半将由它镜像生成。可以撤销。</p><div class="row equal"><button id="left">保留前半</button><button id="right">保留后半</button></div></dialog>
+<dialog id="savebox"><div class="row"><h2>导出原生轨道</h2><button class="close" data-close aria-label="关闭">×</button></div><div class="stack"><div class="row"><label for="bpm">固定 BPM</label><input type="number" min="1" max="9999" step="any" id="bpm" value="160"></div><p id="summary"></p><p>不含音乐或自动踩音。导出实际轨道与配色，选中标记、单瓣模式和视图缩放不写入谱面。若要以后继续改，请另存一份草稿。</p><button class="primary" id="save">下载 .adofai</button><button id="jsonBtn">查看 / 复制谱面文本</button><textarea hidden id="raw" rows="6" readonly style="display:none"></textarea><p id="exportMsg" role="status"></p></div></dialog>
+<dialog id="projects"><div class="row"><h2>我的草稿</h2><button class="close" data-close aria-label="关闭">×</button></div><p>浏览器只自动保留最近一次编辑。请另存草稿来保留多个版本，或换设备继续做。</p><div class="stack"><button id="backup" class="primary">另存为 .rime.json</button><button id="import">打开草稿文件</button><p>也可以复制这段草稿文本保存，在下方粘贴后载入。仅支持本工具的草稿。</p><textarea id="projectText" rows="5" aria-label="草稿文本" spellcheck="false"></textarea><button id="paste">载入上面的草稿</button><p id="fileMsg" role="status"></p></div></dialog>
+<input hidden id="file" type="file" accept=".json,application/json,text/plain">
+<dialog id="guide"><div class="row"><h2>改一瓣，整圈同步</h2><button class="close" data-close aria-label="关闭">×</button></div>
+<p><b>选位置</b>　点砖与砖之间的连线，粉色箭头指向这一步的终点。紫色短线是它的镜像。点交叉处可用 ‹ › 微调选择。单指拖移、双指缩放，双击空白或点「居中」复位视图。</p>
+<p><b>增删砖</b>　把相邻两块砖之间的一步当成一段。前插 / 后插会沿行进方向复制一段，并选中新段。删除移除当前段。每次都会重新计算整圈中心，其他段方向不变，但位置可能移动。</p>
+<p><b>两种联动</b>　「单砖」每瓣增删 1 步，适合不对称设计。「左右镜像」每瓣成对增删 2 步。两种模式始终同步所有花瓣。奇数步时，先增删一步变成偶数再开镜像。</p>
+<p><b>改角度</b>　统一编辑第一瓣的方向角：右 0°，上 90°，下 −90°。每瓣的实际行进方向依次顺时针旋转。右侧菜单调节按钮步长及滑条吸附。拉直会对齐前一段；还原恢复这段创建时的角度。拖动一次只记一次撤销。</p>
+<p><b>看结构</b>　「单瓣」放大第一瓣，其余变淡；「净览」隐藏选中标记。路径交叉不代表落点重合。提示只检查砖心间距和原路折返，不保证砖面无交叠。</p>
+<p>可选 3–16 瓣，每瓣 2–64 步。使用系统浏览器打开本地文件。此页离线运行，不上传文件。</p><p id="check" role="status"></p></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),mod=a=>((a%360)+360)%360,signed=a=>mod(a+180)-180,limit=(x,l,h)=>Math.min(h,Math.max(l,x)),rad=Math.PI/180,round=x=>Math.round(x*1e8)/1e8;
+const templates=[
+ ['初星',6,[30,30]],['冰芽',8,[22.5,22.5,-22.5,67.5]],['花萼',6,[30,30,-30,60,60]],
+ ['菱窗',8,[22.5,22.5,-22.5,-45,-45,-45,45,45,45,45]],
+ ['冠雪',6,[22.5,22.5,-22.5,-45,-45,-120,-15,22.5,45,45,45,45,45]],
+ ['霜翎',8,[22.5,22.5,-22.5,-45,-45,-150,-157.5,-30,15,45,45,22.5,45,45]]
+];
+const palettes={ice:'E2AD68 9DE0EF 75B7DB 639DD1 7AC5E2 ABE6ED DAF4F6 F6C87B B4EDF4 73BBD1 80CDE0 A4E3EF D8F8FB FFE4B2 FFBF65',jade:'FCD497 92D7CB 4EB6B0 499BA1 62C8BF 83DDCF B5EBDB E6F3C8 B5EBDB 8DDECF 67BAAB A7EBD7 D2FAE3 E0F6C9 FFF2C9',lilac:'FFCCA1 D6BAE9 A499E3 8585CF A39EE3 C3BCFE DBCEFB FFBDD5 F1B9DE D09BE0 B1A7E0 E6BFDC FBCBCF FFE0C1 FFF1DF',plain:'D5E4F1'};
+for(const k of Object.keys(palettes))palettes[k]=palettes[k].split(' ');
+const reflect=s=>({a:signed(-s.a),ref:signed(-s.ref)});
+function mirrorHalf(list){return list.slice().reverse().map(reflect)}
+function preset(i){const [name,n,h]=templates[i],right=h.map(v=>({a:signed(v-90),ref:signed(v-90)}));return {name,n,segs:[...mirrorHalf(right),...right],idx:h.length,lock:true,color:'ice',bpm:160}}
+function colorAt(st,j){const m=st.segs.length,colors=palettes[st.color];return colors[Math.round((1-Math.abs((j%m)*2/m-1))*(colors.length-1))]}
+// Net displacement D of one petal determines its starting point by (R-I)P = D.
+function geometry(st){const {n,segs}=st,m=segs.length,L=n*m;let dx=0,dy=0;for(const s of segs){dx+=Math.cos(s.a*rad);dy-=Math.sin(s.a*rad)}
+ const t=.5/Math.tan(Math.PI/n),x0=-dx/2+dy*t,y0=-dy/2-dx*t;
+ let x=x0,y=y0,r=0,pts=[],angles=[],min=Infinity,pair=null,fold=false;
+ for(let j=0;j<L;j++){const a=mod(segs[j%m].a-360*Math.floor(j/m)/n);angles.push(a);pts.push([x,y]);r=Math.max(r,Math.hypot(x,y));x+=Math.cos(a*rad);y-=Math.sin(a*rad)}
+ for(let i=0;i<m;i++){
+  if(Math.abs(mod(angles[i]-angles[i+1])-180)<1e-7)fold=true;
+  for(let j=i+2;j<L;j++){if(i===0&&j===L-1)continue;const X=pts[i][0]-pts[j][0],Y=pts[i][1]-pts[j][1],sq=X*X+Y*Y;if(sq<min){min=sq;pair=[i,j]}}
+ }
+ min=Math.sqrt(min);return {pts,angles,r,min,pair,fold,error:Math.hypot(x-x0,y-y0),bad:fold||min<1e-5};
+}
+function level(st,g){const L=g.angles.length,actions=[];for(let i=0;i<=L;i++)if(i===0||colorAt(st,i)!==colorAt(st,i-1))actions.push({floor:i,eventType:'ColorTrack',trackColorType:'Single',trackColor:colorAt(st,i),secondaryTrackColor:'ffffff',trackColorAnimDuration:2,trackColorPulse:'None',trackPulseLength:10,trackStyle:'Standard',trackTexture:'',trackTextureScale:1,trackGlowIntensity:0,justThisTile:false});return {angleData:g.angles.map(x=>round(x)%360),settings:{version:19,artist:'',song:st.name,author:'Rime Studio',levelDesc:`${st.n} × ${st.segs.length} | Geometry study`,difficulty:1,songFilename:'',bpm:st.bpm,offset:0,volume:100,pitch:100,hitsound:'Sizzle',hitsoundVolume:50,countdownTicks:4,tileShape:'Long',trackColorType:'Single',trackColor:colorAt(st,0),secondaryTrackColor:'ffffff',trackStyle:'Standard',trackAnimation:'None',trackDisappearAnimation:'None',beatsAhead:L+10,beatsBehind:L+10,backgroundColor:'091321',showDefaultBGIfNoImage:false,showDefaultBGTile:false,bgImage:'',parallax:[100,100],relativeTo:'Tile',position:[-g.pts[0][0],g.pts[0][1]],rotation:0,zoom:Math.ceil((g.r+1.5)*34),pulseOnFloor:false,stickToFloors:true,planetEase:'Linear',planetEaseParts:1,requiredMods:[]},actions,decorations:[]}}
+function pack(s){return JSON.stringify({format:'rime-2',...s})}
+function unpack(txt){const v=JSON.parse(txt),ok=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b,ang=x=>ok(x,-180,180);if(!v||v.format!=='rime-2'||!Array.isArray(v.segs)||!ok(v.segs.length,2,64)||!v.segs.every(s=>s&&ang(s.a)&&ang(s.ref))||!Number.isInteger(v.n)||!ok(v.n,3,16)||!Number.isInteger(v.idx)||!ok(v.idx,0,v.segs.length-1)||typeof v.lock!=='boolean'||!ok(v.bpm,1,9999)||!Object.hasOwn(palettes,v.color)||typeof v.color!=='string'||typeof v.name!=='string'||v.name.length>48)throw Error('草稿格式不匹配');const segs=v.segs.map(({a,ref})=>({a,ref}));if(v.lock&&(segs.length%2||segs.some((s,i)=>Math.abs(signed(s.a+segs[segs.length-1-i].a))>1e-6)))throw Error('镜像数据不匹配');return {name:v.name,n:v.n,segs,idx:v.idx,lock:v.lock,color:v.color,bpm:v.bpm}}
+const STORE='rime-studio-local-02',board=$('board');let st=preset(1),g,back=[],forward=[],clean=false,solo=false,zoom=1,pan=[0,0],view=null,dragStart=null,timer,restored=false;
+try{let s=localStorage.getItem(STORE);if(s){st=unpack(s);restored=true}}catch(e){}
+function say(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2200)}
+function persist(){try{localStorage.setItem(STORE,pack(st));$('draftStatus').textContent='已自动保存到本机'}catch(e){$('draftStatus').textContent='请手动另存草稿'}}
+function remember(old){if(old===pack(st))return;back.push(old);if(back.length>120)back.shift();forward=[];persist()}
+function endDrag(){if(dragStart!==null){remember(dragStart);dragStart=null;syncButtons()}}
+function fit(){zoom=1;pan=[0,0]}
+function edit(fn,reset=false){endDrag();let old=pack(st);fn();remember(old);clean=false;if(reset)fit();refresh()}
+function historyMove(from,to){endDrag();if(!from.length)return;to.push(pack(st));st=unpack(from.pop());fit();clean=false;persist();refresh()}
+function alter(s,how){let m=s.segs.length,i=s.idx,a=s.segs[i].a,inc=s.lock?2:1;if(how==='del'&&m-inc<2||how!=='del'&&m+inc>64)return;
+ if(how==='del'){
+  const keep=s.segs.map((_,j)=>j).filter(j=>j!==i&&(!s.lock||j!==m-1-i));s.segs=keep.map(j=>s.segs[j]);const k=keep.findIndex(j=>j>i);s.idx=k<0?keep.length-1:k;
+ }else{
+  const at=i+(how==='after'?1:0),item={a,ref:a};
+  if(!s.lock){s.segs.splice(at,0,item);s.idx=at;return}
+  const left=s.segs.slice(0,m/2),front=i<m/2;left.splice(front?at:m-at,0,front?item:reflect(item));s.segs=[...left,...mirrorHalf(left)];s.idx=front?at:at+1;
+ }
+}
+function setAngle(v){let a=round(signed(v));if(a===-180&&v>0)a=180;st.segs[st.idx].a=a;if(st.lock)st.segs[st.segs.length-1-st.idx].a=signed(-a);clean=false}
+function choose(i){endDrag();st.idx=(i+st.segs.length)%st.segs.length;clean=false;sync();paint()}
+function syncButtons(){$('undo').disabled=!back.length;$('redo').disabled=!forward.length}
+function sync(){const m=st.segs.length,n=st.n,inc=st.lock?2:1,i=st.idx;
+ $('count').textContent=`${n} 瓣 × ${m} = ${m*n} 步`;$('petals').textContent=n+'瓣';$('less').disabled=n<=3;$('more').disabled=n>=16;
+ $('mode').textContent=st.lock?'左右镜像 · 开':'单砖 · 镜像关';$('mode').setAttribute('aria-pressed',st.lock);
+ $('impact').textContent=`每瓣 ±${inc} 步 · 全图 ±${inc*n} 步`;$('sync').textContent=st.lock?`联动第 ${m-i} 段`:'仅旋转联动';
+ $('before').disabled=$('after').disabled=m+inc>64;$('del').disabled=m-inc<2;
+ $('index').value=i;$('deg').value=st.segs[i].a;$('bar').value=st.segs[i].a;$('color').value=st.color;
+ $('notice').classList.toggle('bad',g.bad||g.min<.55);$('notice').textContent=g.fold?'原路折返':g.min<.00001?'有落点重合':g.min<.55?'砖心较近 '+g.min.toFixed(2):'已闭合 · '+st.name;
+ $('save').disabled=g.bad;$('jsonBtn').disabled=g.bad;$('angleHint').textContent='最小砖心距 '+g.min.toFixed(3)+' 格';
+ $('data').value=JSON.stringify(g.angles.slice(0,m).map(x=>round(x)%360));$('solo').setAttribute('aria-pressed',solo);$('clean').setAttribute('aria-pressed',clean);$('zin').disabled=zoom>=10;$('zout').disabled=zoom<=.65;syncButtons();
+}
+function refresh(){g=geometry(st);let m=st.segs.length;const el=$('index');if(el.options.length!==m){el.replaceChildren();for(let j=0;j<m;j++)el.add(new Option('',String(j)))}for(let j=0;j<m;j++){let s=`第 ${j+1} / ${m} 段　${st.segs[j].a}°`;if(el.options[j].text!==s)el.options[j].text=s}sync();paint()}
+function render(c,s,G,thumb=false){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const dpr=Math.min(3,window.devicePixelRatio||1);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const m=s.segs.length,L=G.pts.length,focus=!thumb&&solo;let scale=Math.min(W,H)/(G.r*2+.98)*.94,ox=W/2,oy=H/2;
+ if(focus){let pp=G.pts.slice(0,m+1),xx=pp.map(p=>p[0]),yy=pp.map(p=>p[1]),x=Math.min(...xx),X=Math.max(...xx),y=Math.min(...yy),Y=Math.max(...yy);scale=.9*Math.min(W/(X-x+.8),H/(Y-y+.8));ox-=(X+x)*scale/2;oy-=(Y+y)*scale/2}
+ if(!thumb){ox=W/2+(ox-W/2)*zoom+pan[0];oy=H/2+(oy-H/2)*zoom+pan[1];scale*=zoom}
+ const P=G.pts.map(([x,y])=>[x*scale+ox,y*scale+oy]);if(!thumb)view={P,scale,W,H};
+ function line(list,color,width,alpha=1){ctx.beginPath();ctx.moveTo(...list[0]);for(const p of list.slice(1))ctx.lineTo(...p);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.stroke()}
+ function dot([x,y],radius,col){ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=col;ctx.globalAlpha=1;ctx.fill()}
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];ctx.lineJoin='round';ctx.lineCap='butt';
+ for(let j=focus?m+1:0;j<(focus?L+m+1:L);j++){let i=j%L,b=P[i],a=P[(i+L-1)%L],e=P[(i+1)%L];if(b[0]<-scale||b[1]<-scale||b[0]>W+scale||b[1]>H+scale)continue;
+  const f=(focus && i>m) ? 0.12 : 1,w=Math.max(thumb?1.5:2.5,scale*.46);line([mix(b,a,.5),b,mix(b,e,.5)],'#0b1524',w+Math.min(2,w*.2),f);line([mix(b,a,.475),b,mix(b,e,.475)],'#'+colorAt(s,i),w,f)}
+ if(!thumb&&!clean){ctx.lineCap='round';for(let i=0;i<L;i++){
+  if(focus&&i>=m)continue;let j=i%m,sel=j===s.idx;if(!sel&&(!s.lock||j!==m-1-s.idx))continue;let a=P[i],b=P[(i+1)%L],ink=sel?'#ff8297':'#aa8cff';let width=limit(scale*.22,2.5,11);line([mix(a,b,.08),mix(a,b,.92)],'#0a172d',width+2);line([mix(a,b,.08),mix(a,b,.92)],ink,width);
+  if(i<m&&sel){let dx=(b[0]-a[0])/scale,dy=(b[1]-a[1])/scale,k=limit(scale*.32,4,15);dot(a,k*.54,'#0c1527');dot(a,k*.35,'#ff8297');let x=b[0],y=b[1];ctx.beginPath();ctx.moveTo(x+dx*k*.36,y+dy*k*.36);ctx.lineTo(x-k*(dx+.65*dy),y-k*(dy-.65*dx));ctx.lineTo(x-k*(dx-.65*dy),y-k*(dy+.65*dx));ctx.closePath();ctx.fillStyle=ink;ctx.fill();ctx.strokeStyle='#0c1527';ctx.lineWidth=1;ctx.stroke()}
+ }
+ if(G.min<.55&&G.pair){for(const j of G.pair){ctx.strokeStyle='#ffad5b';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(...P[j],Math.max(5,scale*.33),0,Math.PI*2);ctx.stroke()}}}
+}
+function paint(){render(board,st,g)}
+function tap(x,y){if(!view)return;const {P,scale}=view;let best=Infinity,chosen=-1;for(let j=0;j<(solo?st.segs.length:P.length);j++){let [a,b]=P[j],[c,d]=P[(j+1)%P.length],u=c-a,v=d-b,t=limit(((x-a)*u+(y-b)*v)/(scale*scale),.02,.98),dist=Math.hypot(x-a-t*u,y-b-t*v);if(dist<best){best=dist;chosen=j%st.segs.length}}
+ if(best<Math.max(12,scale*.38)){choose(chosen);return true}return false}
+function magnify(f,x=board.clientWidth/2,y=board.clientHeight/2){let z=limit(zoom*f,.65,10),ratio=z/zoom;pan=pan.map((v,i)=>v*ratio+(1-ratio)*(i?y-board.clientHeight/2:x-board.clientWidth/2));zoom=z;paint();sync()}
+const fingers=new Map();let moved=false,down,lastBlank=0;
+function pos(e){const r=board.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function pinch(){const [a,b]=[...fingers.values()];return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]}
+board.onpointerdown=e=>{if(fingers.size>=2)return;board.setPointerCapture(e.pointerId);let a=pos(e);fingers.set(e.pointerId,a);if(fingers.size===1){moved=false;down=a}else moved=true};
+board.onpointermove=e=>{let a=fingers.get(e.pointerId);if(!a)return;let b=pos(e);if(fingers.size===2){let old=pinch();fingers.set(e.pointerId,b);let cur=pinch();pan[0]+=cur[0]-old[0];pan[1]+=cur[1]-old[1];magnify(cur[2]/old[2],cur[0],cur[1]);return}if(!moved&&Math.hypot(b[0]-down[0],b[1]-down[1])<6)return;moved=true;fingers.set(e.pointerId,b);pan[0]+=b[0]-a[0];pan[1]+=b[1]-a[1];paint()};
+board.onpointerup=e=>{if(!fingers.delete(e.pointerId))return;if(!moved&&!tap(...pos(e))){if(Date.now()-lastBlank<350){fit();sync();paint()}lastBlank=Date.now()}};
+board.onpointercancel=board.onlostpointercapture=e=>{fingers.delete(e.pointerId)};board.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0016),...pos(e))};
+$('zin').onclick=()=>magnify(1.4);$('zout').onclick=()=>magnify(1/1.4);$('fit').onclick=()=>{fit();sync();paint()};$('solo').onclick=()=>{solo=!solo;fit();sync();paint()};$('clean').onclick=()=>{clean=!clean;sync();paint()};
+$('prev').onclick=()=>choose(st.idx-1);$('next').onclick=()=>choose(st.idx+1);$('index').onchange=e=>choose(+e.target.value);
+for(const code of ['before','after','del'])$(code).onclick=()=>{edit(()=>alter(st,code));say(`${code==='del'?'已删除':'已插入'} ${st.n*(st.lock?2:1)} 步 · 每瓣 ${st.lock?2:1} 步`)};
+$('less').onclick=()=>edit(()=>st.n--,true);$('more').onclick=()=>edit(()=>st.n++,true);
+$('mode').onclick=()=>{const m=st.segs.length;if(st.lock){edit(()=>st.lock=false);say('单砖模式 · 每瓣只改一处');return}if(m%2){say('每瓣为奇数步，请先加或减一步再开镜像');return}if(st.segs.every((s,i)=>Math.abs(signed(s.a+st.segs[m-1-i].a))<1e-6)){edit(()=>st.lock=true);return}$('mirror').showModal()};
+function relock(front){edit(()=>{let m=st.segs.length/2,h=front?st.segs.slice(0,m):st.segs.slice(m);st.segs=front?[...h,...mirrorHalf(h)]:[...mirrorHalf(h),...h];st.lock=true});$('mirror').close()}
+$('left').onclick=()=>relock(true);$('right').onclick=()=>relock(false);
+$('undo').onclick=()=>historyMove(back,forward);$('redo').onclick=()=>historyMove(forward,back);
+$('step').onchange=()=>{let v=$('step').value;$('plus').textContent='＋'+v+'°';$('minus').textContent='−'+v+'°'};
+$('bar').oninput=e=>{if(dragStart===null)dragStart=pack(st);let step=+$('step').value;setAngle(Math.round(+e.target.value/step)*step);refresh()};$('bar').onchange=$('bar').onblur=$('bar').onpointercancel=endDrag;
+$('deg').onchange=e=>{const x=e.target.valueAsNumber;if(!Number.isFinite(x)||Math.abs(x)>360){sync();say('请输入 −360 到 360 的角度');return}edit(()=>setAngle(x))};$('deg').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('plus').onclick=()=>edit(()=>setAngle(st.segs[st.idx].a+(+$('step').value)));$('minus').onclick=()=>edit(()=>setAngle(st.segs[st.idx].a-(+$('step').value)));
+$('restore').onclick=()=>edit(()=>setAngle(st.segs[st.idx].ref));$('straight').onclick=()=>edit(()=>{
+ const i=st.idx,arr=st.segs;
+ if(st.lock&&(i===0||i*2===arr.length)){
+  const axis=i===0?180/st.n:0;
+  setAngle(Math.abs(signed(arr[i].a-axis))>90?axis+180:axis);
+ }else setAngle(i?arr[i-1].a:arr[arr.length-1].a+360/st.n);
+});
+$('color').onchange=e=>edit(()=>st.color=e.target.value);
+function openDialog(id){endDrag();$(id).showModal()}
+function gallery(){openDialog('templates');document.querySelectorAll('.card canvas').forEach((c,i)=>{let p=preset(i);render(c,p,geometry(p),true)})}
+for(let i=0;i<templates.length;i++){let [name,n,h]=templates[i],b=document.createElement('button');b.className='card';b.innerHTML=`<canvas></canvas><b>${name}</b> <small>${n} 瓣 · 每瓣 ${2*h.length} 步</small>`;b.onclick=()=>{solo=false;edit(()=>{st=preset(i)},true);$('templates').close();say('点选轨道，试试后插或改角度')};$('gallery').append(b)}
+$('new').onclick=gallery;$('continue').onclick=()=>$('templates').close();$('help').onclick=()=>openDialog('guide');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function download(txt,ext){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([txt],{type:'application/octet-stream'}));a.href=url;a.download=`Rime-${st.n}x${st.segs.length}-${Date.now()}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+$('out').onclick=()=>{$('bpm').value=st.bpm;$('exportMsg').textContent='';$('raw').style.display='none';$('summary').textContent=`${st.n} 瓣 × ${st.segs.length} 步，${g.angles.length} 步闭环。`+(g.bad?'存在折返或落点重合，请先修正再导出。':g.min<.55?'部分砖心距离较小，请检查。':'');openDialog('savebox')};
+function getLevel(){let b=$('bpm').valueAsNumber;if(g.bad||!Number.isFinite(b)||b<1||b>9999){$('exportMsg').textContent='请检查落点及 BPM（1–9999）';return null}st.bpm=b;persist();return JSON.stringify(level(st,g),null,2)}
+$('save').onclick=()=>{const txt=getLevel();if(txt){download(txt,'adofai');$('exportMsg').textContent='已请求下载。若没有响应，请用系统浏览器打开或复制谱面文本。'}};
+$('jsonBtn').onclick=()=>{const txt=getLevel();if(txt){$('raw').hidden=false;$('raw').style.display='block';$('raw').value=txt;$('raw').focus();$('raw').select();$('exportMsg').textContent='可长按复制，另存为 UTF-8 的 .adofai 文件。'}};
+function projects(){$('projectText').value=pack(st);$('fileMsg').textContent='';openDialog('projects')}
+$('drafts').onclick=projects;$('loadHere').onclick=()=>{$('templates').close();projects()};$('backup').onclick=()=>{download(pack(st),'rime.json');$('fileMsg').textContent='已请求下载，或复制下方文本保存。'};
+function load(text){try{let next=unpack(text);solo=false;edit(()=>st=next,true);$('projects').close();say('已载入草稿 · 可撤销')}catch(e){$('fileMsg').textContent='无效的霜翎 02 草稿，当前作品未改变。'}}
+$('paste').onclick=()=>load($('projectText').value);$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>65536){$('fileMsg').textContent='文件过大，请选择 .rime.json 草稿。';return}try{let t=await f.text();if($('projects').open)load(t)}catch(err){$('fileMsg').textContent='文件读取失败，可直接粘贴草稿文本。'}};
+window.addEventListener('resize',()=>{paint();if($('templates').open)document.querySelectorAll('.card canvas').forEach((c,i)=>{let p=preset(i);render(c,p,geometry(p),true)})});window.addEventListener('pagehide',()=>{endDrag();persist()});
+function verify(){
+ let count=0;
+ for(let i=0;i<templates.length;i++){
+  const s=unpack(pack(preset(i))),shape=geometry(s);
+  if(shape.bad||shape.error>1e-7)throw Error(s.name+' 底图');
+  for(const lock of [true,false])for(let idx=0;idx<s.segs.length;idx++)for(const op of ['before','after']){
+   const tmp=unpack(pack({...s,lock,idx}));alter(tmp,op);
+   if(tmp.segs.length!==s.segs.length+(lock?2:1)||signed(tmp.segs[tmp.idx].a-s.segs[idx].a)!==0)throw Error(s.name+' 插入');
+   const copy=unpack(pack(tmp));alter(copy,'del');
+   if(copy.segs.length!==s.segs.length||copy.segs.some((v,j)=>Math.abs(signed(v.a-s.segs[j].a))>1e-6))throw Error(s.name+' 删除');
+   count++;
+  }
+  for(let n=3;n<=16;n++){
+   const t={...s,n},G=geometry(t),angles=level(t,G).angleData;
+   let x=0,y=0;for(const a of angles){x+=Math.cos(a*rad);y+=Math.sin(a*rad)}
+   if(angles.length!==n*t.segs.length||!(Math.hypot(x,y)<1e-5))throw Error(s.name+' 导出');
+  }
+ }
+ return `本机自检通过：${templates.length} 个底图、${count} 组增删还原、${templates.length*14} 组导出闭合。`;
+}
+refresh();if(restored){$('draftStatus').textContent='已恢复最近草稿'}else{$('draftStatus').textContent='本地编辑 · 离线可用';gallery()}
+setTimeout(()=>{try{$('check').textContent=verify()}catch(e){$('check').textContent='自检未通过：'+e.message;$('draftStatus').textContent='请打开「用法」查看检查结果'}},120);
+})();
+</script></body></html>
